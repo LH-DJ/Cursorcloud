@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="cursor-cloud-product" />
+        <module name="cursor-cloud-order" />
+        <module name="cursor-cloud-monitor" />
+        <module name="cursor-cloud-auth" />
+        <module name="cursor-cloud-gateway" />
+        <module name="cursor-cloud-payment" />
+        <module name="cursor-cloud-user" />
+        <module name="cursor-cloud-common" />
+        <module name="cursor-cloud-storage" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="17" />
+  </component>
+</project>

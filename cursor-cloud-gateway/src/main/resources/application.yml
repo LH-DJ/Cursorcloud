@@ -1,0 +1,137 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cursor-cloud-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: cursor-cloud
+      config:
+        server-addr: localhost:8848
+        namespace: cursor-cloud
+        file-extension: yml
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # 認證服務路由
+        - id: cursor-cloud-auth
+          uri: lb://cursor-cloud-auth
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+        # 用戶服務路由
+        - id: cursor-cloud-user
+          uri: lb://cursor-cloud-user
+          predicates:
+            - Path=/user/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+        # 商品服務路由
+        - id: cursor-cloud-product
+          uri: lb://cursor-cloud-product
+          predicates:
+            - Path=/product/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 30
+                redis-rate-limiter.burstCapacity: 60
+        # 訂單服務路由
+        - id: cursor-cloud-order
+          uri: lb://cursor-cloud-order
+          predicates:
+            - Path=/order/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 15
+                redis-rate-limiter.burstCapacity: 30
+        # 支付服務路由
+        - id: cursor-cloud-payment
+          uri: lb://cursor-cloud-payment
+          predicates:
+            - Path=/payment/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+        # 存儲服務路由
+        - id: cursor-cloud-storage
+          uri: lb://cursor-cloud-storage
+          predicates:
+            - Path=/storage/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 25
+                redis-rate-limiter.burstCapacity: 50
+        # 監控服務路由
+        - id: cursor-cloud-monitor
+          uri: lb://cursor-cloud-monitor
+          predicates:
+            - Path=/monitor/**
+          filters:
+            - StripPrefix=0
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 30
+                redis-rate-limiter.burstCapacity: 60
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+# Redis 配置
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+# 日誌配置
+logging:
+  level:
+    com.cursorcloud.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+
+# 管理端點配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always 

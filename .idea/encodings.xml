@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/cursor-cloud-auth/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-auth/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-dependencies/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-dependencies/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-monitor/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-monitor/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-order/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-order/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-payment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-payment/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-product/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-product/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-storage/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-storage/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cursor-cloud-user/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

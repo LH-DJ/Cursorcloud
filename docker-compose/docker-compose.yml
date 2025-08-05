@@ -1,0 +1,110 @@
+version: '3.8'
+
+services:
+  # Nacos 服務註冊與配置中心
+  nacos:
+    image: nacos/nacos-server:v2.3.0
+    container_name: cursor-cloud-nacos
+    environment:
+      - MODE=standalone
+      - SPRING_DATASOURCE_PLATFORM=mysql
+      - MYSQL_SERVICE_HOST=mysql
+      - MYSQL_SERVICE_DB_NAME=nacos_config
+      - MYSQL_SERVICE_USER=root
+      - MYSQL_SERVICE_PASSWORD=123456
+      - MYSQL_SERVICE_DB_PARAM=characterEncoding=utf8&connectTimeout=1000&socketTimeout=3000&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    volumes:
+      - nacos_logs:/home/nacos/logs
+      - nacos_data:/home/nacos/data
+    depends_on:
+      - mysql
+    networks:
+      - cursor-cloud-network
+
+  # MySQL 數據庫
+  mysql:
+    image: mysql:8.0.33
+    container_name: cursor-cloud-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: cursor_cloud
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - cursor-cloud-network
+
+  # Redis 緩存
+  redis:
+    image: redis:7.0.12
+    container_name: cursor-cloud-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - cursor-cloud-network
+
+  # MinIO 對象存儲
+  minio:
+    image: minio/minio:RELEASE.2023-10-25T06-33-25Z
+    container_name: cursor-cloud-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+    networks:
+      - cursor-cloud-network
+
+  # Seata 分佈式事務
+  seata:
+    image: seataio/seata-server:1.7.0
+    container_name: cursor-cloud-seata
+    environment:
+      - SEATA_CONFIG_NAME=file:/root/seata-config/registry
+      - SEATA_CONFIG_FILE_PATH=/root/seata-config
+    ports:
+      - "8091:8091"
+    volumes:
+      - ./seata/registry.conf:/root/seata-config/registry.conf
+    networks:
+      - cursor-cloud-network
+
+  # Sentinel 控制台
+  sentinel:
+    image: bladex/sentinel-dashboard:1.8.6
+    container_name: cursor-cloud-sentinel
+    ports:
+      - "8080:8858"
+    environment:
+      - SERVER_PORT=8858
+      - SPRING_PROFILES_ACTIVE=nacos
+      - NACOS_ADDR=nacos:8848
+      - NACOS_NAMESPACE=cursor-cloud
+    depends_on:
+      - nacos
+    networks:
+      - cursor-cloud-network
+
+volumes:
+  nacos_logs:
+  nacos_data:
+  mysql_data:
+  redis_data:
+  minio_data:
+
+networks:
+  cursor-cloud-network:
+    driver: bridge 

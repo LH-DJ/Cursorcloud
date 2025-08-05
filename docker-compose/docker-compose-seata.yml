@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  seata-server-1:
+    image: seataio/seata-server:1.7.0
+    container_name: seata-server-1
+    ports:
+      - "8091:8091"
+    environment:
+      - SEATA_CONFIG_NAME=file:/seata-config/registry
+      - SEATA_CONFIG_NACOS_NAMESPACE=cursor-cloud
+      - SEATA_CONFIG_NACOS_SERVER_ADDR=nacos-1:8848
+      - SEATA_CONFIG_NACOS_GROUP=SEATA_GROUP
+      - SEATA_CONFIG_NACOS_USERNAME=nacos
+      - SEATA_CONFIG_NACOS_PASSWORD=nacos
+    volumes:
+      - ./seata/config:/seata-config
+    networks:
+      - cursor-cloud-network
+
+  seata-server-2:
+    image: seataio/seata-server:1.7.0
+    container_name: seata-server-2
+    ports:
+      - "8092:8091"
+    environment:
+      - SEATA_CONFIG_NAME=file:/seata-config/registry
+      - SEATA_CONFIG_NACOS_NAMESPACE=cursor-cloud
+      - SEATA_CONFIG_NACOS_SERVER_ADDR=nacos-2:8848
+      - SEATA_CONFIG_NACOS_GROUP=SEATA_GROUP
+      - SEATA_CONFIG_NACOS_USERNAME=nacos
+      - SEATA_CONFIG_NACOS_PASSWORD=nacos
+    volumes:
+      - ./seata/config:/seata-config
+    networks:
+      - cursor-cloud-network
+
+  seata-server-3:
+    image: seataio/seata-server:1.7.0
+    container_name: seata-server-3
+    ports:
+      - "8093:8091"
+    environment:
+      - SEATA_CONFIG_NAME=file:/seata-config/registry
+      - SEATA_CONFIG_NACOS_NAMESPACE=cursor-cloud
+      - SEATA_CONFIG_NACOS_SERVER_ADDR=nacos-3:8848
+      - SEATA_CONFIG_NACOS_GROUP=SEATA_GROUP
+      - SEATA_CONFIG_NACOS_USERNAME=nacos
+      - SEATA_CONFIG_NACOS_PASSWORD=nacos
+    volumes:
+      - ./seata/config:/seata-config
+    networks:
+      - cursor-cloud-network
+
+networks:
+  cursor-cloud-network:
+    driver: bridge 

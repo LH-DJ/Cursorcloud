@@ -1,0 +1,60 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: cursor-cloud-auth
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: cursor-cloud
+      config:
+        server-addr: localhost:8848
+        namespace: cursor-cloud
+        file-extension: yml
+  redis:
+    host: localhost
+    port: 6379
+    database: 2
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+# JWT 配置
+jwt:
+  secret: cursorcloud-jwt-secret-key-2024
+  expiration: 86400000  # 24小時
+
+# 日誌配置
+logging:
+  level:
+    com.cursorcloud.auth: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
+
+# 管理端點配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+    enable-swagger-models: true
+    enable-document-manage: true
+    swagger-model-name: 實體類列表
+  basic:
+    enable: false 
