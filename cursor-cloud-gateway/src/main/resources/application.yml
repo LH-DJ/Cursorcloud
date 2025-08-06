@@ -105,7 +105,6 @@ spring:
             allowCredentials: true
 
 # Redis 配置
-spring:
   redis:
     host: localhost
     port: 6379
